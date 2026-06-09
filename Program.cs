@@ -5,6 +5,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
 
 builder.Services.AddSingleton<BasicAPI.Services.IExampleService, BasicAPI.Services.ExampleService>();
+builder.Services.AddSingleton<BasicAPI.Services.ITaskService, BasicAPI.Services.TaskService>();
 
 var app = builder.Build();
 

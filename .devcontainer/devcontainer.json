@@ -1,0 +1,50 @@
+{
+  "name": "claude-dotnet-devcontainer",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04", 
+  "features": {
+    "ghcr.io/devcontainers/features/dotnet:2": { "version": "10.0" },
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+
+  // Make file permissions sane on bind mounts in BOTH environments
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "formulahendry.dotnet-test-explorer",
+        "humao.rest-client",
+        "ms-azuretools.vscode-docker",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+
+  "postCreateCommand": "dotnet --info && dotnet new tool-manifest --force && dotnet tool install dotnet-ef --version 9.0.0-*",
+  "postStartCommand": "sudo chown -R vscode:vscode /home/vscode/.config/gh",
+
+  "mounts": [
+    "source=gh-credentials,target=/home/vscode/.config/gh,type=volume"
+  ],
+
+  "runArgs": ["--init"],
+
+  "forwardPorts": [5000, 5001],
+  "portsAttributes": {
+    "5000": { "label": "Kestrel (HTTP)", "requireLocalPort": false },
+    "5001": { "label": "Kestrel (HTTPS)", "requireLocalPort": false }
+  },
+
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "4gb"
+  },
+     "remoteEnv": {
+    "ASPNETCORE_ENVIRONMENT": "Development",
+    "ASPNETCORE_URLS": "http://0.0.0.0:5180"
+  }
+}
