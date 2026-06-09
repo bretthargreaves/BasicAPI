@@ -27,6 +27,7 @@ public class TaskService : ITaskService
         existing.TaskName = item.TaskName;
         existing.Description = item.Description;
         existing.Completed = item.Completed;
+        existing.DueDate = item.DueDate;
         return true;
     }
 

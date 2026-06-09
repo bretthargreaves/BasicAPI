@@ -7,4 +7,5 @@ public class TaskItem
     public string? Description { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public bool Completed { get; set; }
+    public DateTime? DueDate { get; set; }
 }
